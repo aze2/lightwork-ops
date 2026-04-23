@@ -1,0 +1,287 @@
+// =============================================================================
+// LightWork AI - Operations Orchestration Agent
+// Prisma Schema
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  role         String
+  departmentId String?
+  department   Department? @relation("DepartmentMembers", fields: [departmentId], references: [id])
+  avatarUrl    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  archivedAt   DateTime?
+
+  headOfDept      Department[]   @relation("DepartmentHead")
+  objectivesOwned Objective[]    @relation("ObjectiveOwner")
+  keyResultsOwned KeyResult[]    @relation("KrOwner")
+  goalsOwned      Goal[]         @relation("GoalOwner")
+  projectsOwned   Project[]      @relation("ProjectOwner")
+  tasksOwned      Task[]         @relation("TaskOwner")
+  updates         Update[]
+  risksResolved   RiskFlag[]     @relation("RiskResolver")
+  digests         Digest[]
+  activity        ActivityLog[]
+
+  @@map("users")
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  headUserId  String?
+  head        User?    @relation("DepartmentHead", fields: [headUserId], references: [id])
+  colourHex   String   @default("#3B82F6")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  archivedAt  DateTime?
+
+  members User[]     @relation("DepartmentMembers")
+  goals   Goal[]
+  risks   RiskFlag[]
+  digests Digest[]
+
+  @@map("departments")
+}
+
+model Objective {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  quarter     String
+  ownerId     String
+  owner       User     @relation("ObjectiveOwner", fields: [ownerId], references: [id])
+  startDate   DateTime
+  endDate     DateTime
+  progressPct Float    @default(0)
+  confidence  String   @default("on_track")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  archivedAt  DateTime?
+
+  keyResults KeyResult[]
+  updates    Update[]
+
+  @@index([quarter])
+  @@index([ownerId])
+  @@map("objectives")
+}
+
+model KeyResult {
+  id             String   @id @default(cuid())
+  objectiveId    String
+  objective      Objective @relation(fields: [objectiveId], references: [id])
+  title          String
+  description    String?
+  metricType     String
+  unit           String?
+  startValue     Float    @default(0)
+  targetValue    Float
+  currentValue   Float    @default(0)
+  weight         Float    @default(1)
+  ownerId        String
+  owner          User     @relation("KrOwner", fields: [ownerId], references: [id])
+  progressPct    Float    @default(0)
+  confidence     String   @default("on_track")
+  rollupMode     String   @default("metric")
+  lastUpdatedAt  DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  archivedAt     DateTime?
+
+  goalLinks GoalKeyResult[]
+  updates   Update[]
+
+  @@index([objectiveId])
+  @@index([ownerId])
+  @@map("key_results")
+}
+
+model Goal {
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  departmentId  String
+  department    Department @relation(fields: [departmentId], references: [id])
+  ownerId       String
+  owner         User     @relation("GoalOwner", fields: [ownerId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  progressPct   Float    @default(0)
+  confidence    String   @default("on_track")
+  lastUpdatedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  archivedAt    DateTime?
+
+  keyResultLinks GoalKeyResult[]
+  projects       Project[]
+  updates        Update[]
+
+  @@index([departmentId])
+  @@index([ownerId])
+  @@map("goals")
+}
+
+model GoalKeyResult {
+  goalId      String
+  keyResultId String
+  weight      Float @default(1)
+
+  goal      Goal      @relation(fields: [goalId], references: [id])
+  keyResult KeyResult @relation(fields: [keyResultId], references: [id])
+
+  @@id([goalId, keyResultId])
+  @@map("goal_key_results")
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  goalId        String
+  goal          Goal     @relation(fields: [goalId], references: [id])
+  title         String
+  description   String?
+  ownerId       String
+  owner         User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  progressPct   Float    @default(0)
+  confidence    String   @default("on_track")
+  lastUpdatedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  archivedAt    DateTime?
+
+  tasks   Task[]
+  updates Update[]
+
+  @@index([goalId])
+  @@index([ownerId])
+  @@map("projects")
+}
+
+model Task {
+  id             String   @id @default(cuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id])
+  title          String
+  description    String?
+  ownerId        String
+  owner          User     @relation("TaskOwner", fields: [ownerId], references: [id])
+  status         String   @default("todo")
+  priority       String   @default("medium")
+  weight         Float    @default(1)
+  dueDate        DateTime?
+  completedAt    DateTime?
+  blockedReason  String?
+  lastUpdatedAt  DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  archivedAt     DateTime?
+
+  updates Update[]
+
+  @@index([projectId])
+  @@index([ownerId])
+  @@index([status])
+  @@index([dueDate])
+  @@map("tasks")
+}
+
+model Update {
+  id           String   @id @default(cuid())
+  authorId     String
+  author       User     @relation(fields: [authorId], references: [id])
+  objectiveId  String?
+  objective    Objective? @relation(fields: [objectiveId], references: [id])
+  keyResultId  String?
+  keyResult    KeyResult? @relation(fields: [keyResultId], references: [id])
+  goalId       String?
+  goal         Goal?    @relation(fields: [goalId], references: [id])
+  projectId    String?
+  project      Project? @relation(fields: [projectId], references: [id])
+  taskId       String?
+  task         Task?    @relation(fields: [taskId], references: [id])
+  confidence   String?
+  body         String
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([authorId])
+  @@map("updates")
+}
+
+model RiskFlag {
+  id               String   @id @default(cuid())
+  entityType       String
+  entityId         String
+  severity         String
+  status           String   @default("open")
+  reasonCode       String
+  reasonDetail     String
+  aiRecommendation String?
+  departmentId     String?
+  department       Department? @relation(fields: [departmentId], references: [id])
+  snoozedUntil     DateTime?
+  resolvedAt       DateTime?
+  resolvedById     String?
+  resolvedBy       User?    @relation("RiskResolver", fields: [resolvedById], references: [id])
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([status])
+  @@index([departmentId])
+  @@index([entityType, entityId])
+  @@map("risk_flags")
+}
+
+model Digest {
+  id           String   @id @default(cuid())
+  digestType   String   @default("weekly")
+  periodStart  DateTime
+  periodEnd    DateTime
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  generatedById String
+  generatedBy  User     @relation(fields: [generatedById], references: [id])
+  bodyMd       String
+  contextJson  String
+  modelUsed    String?
+  tokenUsage   Int?
+  createdAt    DateTime @default(now())
+
+  @@index([periodStart, periodEnd])
+  @@index([departmentId])
+  @@map("digests")
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  diffJson   String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("activity_log")
+}

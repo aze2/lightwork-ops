@@ -1,0 +1,965 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "Seed data for LightWork AI Operations Orchestration Agent. Loads a realistic Q2-2026 snapshot so the app is demo-ready on first run. All dates are anchored to the reference date 2026-04-23; adjust programmatically if needed in seed.ts.",
+    "reference_date": "2026-04-23",
+    "quarter": "Q2-2026"
+  },
+
+  "departments": [
+    {
+      "id": "dept_mgmt",
+      "slug": "management",
+      "name": "Management",
+      "description": "Co-founders and Founder's Associate. Sets company strategy and coordinates across departments.",
+      "head_user_id": "user_ceo",
+      "colour_hex": "#7C3AED"
+    },
+    {
+      "id": "dept_eng",
+      "slug": "engineering",
+      "name": "Engineering",
+      "description": "Builds and maintains the LightWork platform. Owns the integration layer, data pipeline, and customer-facing app.",
+      "head_user_id": "user_eng_head",
+      "colour_hex": "#2563EB"
+    },
+    {
+      "id": "dept_product",
+      "slug": "product",
+      "name": "Product",
+      "description": "Product discovery, UX research, roadmap prioritisation, and customer feedback loops.",
+      "head_user_id": "user_product_head",
+      "colour_hex": "#0EA5E9"
+    },
+    {
+      "id": "dept_commercial",
+      "slug": "commercial",
+      "name": "Commercial",
+      "description": "Sales, pilots with landlords, partnerships, and revenue growth.",
+      "head_user_id": "user_commercial_head",
+      "colour_hex": "#059669"
+    },
+    {
+      "id": "dept_ops",
+      "slug": "operations",
+      "name": "Operations",
+      "description": "Runs the business: finance, legal, hiring, compliance, and internal ops tooling.",
+      "head_user_id": "user_ops_head",
+      "colour_hex": "#D97706"
+    }
+  ],
+
+  "users": [
+    {
+      "id": "user_ceo",
+      "email": "alex@lightwork.ai",
+      "name": "Alex Morgan",
+      "role": "founder",
+      "department_id": "dept_mgmt",
+      "avatar_url": null
+    },
+    {
+      "id": "user_associate",
+      "email": "priya@lightwork.ai",
+      "name": "Priya Shah",
+      "role": "associate",
+      "department_id": "dept_mgmt",
+      "avatar_url": null
+    },
+    {
+      "id": "user_eng_head",
+      "email": "ben@lightwork.ai",
+      "name": "Ben Carter",
+      "role": "dept_head",
+      "department_id": "dept_eng"
+    },
+    {
+      "id": "user_eng_ic1",
+      "email": "sarah@lightwork.ai",
+      "name": "Sarah Kim",
+      "role": "ic",
+      "department_id": "dept_eng"
+    },
+    {
+      "id": "user_eng_ic2",
+      "email": "marcus@lightwork.ai",
+      "name": "Marcus Obi",
+      "role": "ic",
+      "department_id": "dept_eng"
+    },
+    {
+      "id": "user_product_head",
+      "email": "nadia@lightwork.ai",
+      "name": "Nadia Rossi",
+      "role": "dept_head",
+      "department_id": "dept_product"
+    },
+    {
+      "id": "user_product_ic1",
+      "email": "tom@lightwork.ai",
+      "name": "Tom Fletcher",
+      "role": "ic",
+      "department_id": "dept_product"
+    },
+    {
+      "id": "user_commercial_head",
+      "email": "leo@lightwork.ai",
+      "name": "Leo Hartley",
+      "role": "dept_head",
+      "department_id": "dept_commercial"
+    },
+    {
+      "id": "user_commercial_ic1",
+      "email": "zara@lightwork.ai",
+      "name": "Zara Iqbal",
+      "role": "ic",
+      "department_id": "dept_commercial"
+    },
+    {
+      "id": "user_ops_head",
+      "email": "mira@lightwork.ai",
+      "name": "Mira Chen",
+      "role": "dept_head",
+      "department_id": "dept_ops"
+    }
+  ],
+
+  "objectives": [
+    {
+      "id": "obj_q2_2026",
+      "title": "Become the default PropTech operating system for UK build-to-rent landlords",
+      "description": "By end of Q2, LightWork is running live in at least 3 BTR portfolios totalling >1,000 units, with a product that materially reduces tenant-issue resolution time.",
+      "quarter": "Q2-2026",
+      "owner_id": "user_ceo",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "at_risk"
+    }
+  ],
+
+  "key_results": [
+    {
+      "id": "kr_pilots",
+      "objective_id": "obj_q2_2026",
+      "title": "Close 3 paid pilot contracts with BTR landlords",
+      "description": "Signed contracts, paid deposit, pilot kick-off scheduled.",
+      "metric_type": "number",
+      "unit": "pilots",
+      "start_value": 0,
+      "target_value": 3,
+      "current_value": 1,
+      "weight": 1.5,
+      "owner_id": "user_commercial_head",
+      "rollup_mode": "metric",
+      "confidence": "at_risk"
+    },
+    {
+      "id": "kr_integrations",
+      "objective_id": "obj_q2_2026",
+      "title": "Ship 5 property-management-system integrations",
+      "description": "Yardi, MRI, Re-Leased, Arthur, and Goodlord.",
+      "metric_type": "number",
+      "unit": "integrations live",
+      "start_value": 0,
+      "target_value": 5,
+      "current_value": 2,
+      "weight": 1.0,
+      "owner_id": "user_eng_head",
+      "rollup_mode": "metric",
+      "confidence": "on_track"
+    },
+    {
+      "id": "kr_resolution_time",
+      "objective_id": "obj_q2_2026",
+      "title": "Reduce tenant-issue resolution time by 40%",
+      "description": "Measured across pilot portfolios, baseline 72 hours.",
+      "metric_type": "percentage",
+      "unit": "% reduction",
+      "start_value": 0,
+      "target_value": 40,
+      "current_value": 18,
+      "weight": 1.0,
+      "owner_id": "user_product_head",
+      "rollup_mode": "metric",
+      "confidence": "on_track"
+    },
+    {
+      "id": "kr_mrr",
+      "objective_id": "obj_q2_2026",
+      "title": "Grow MRR to £45,000",
+      "description": "From a starting baseline of £12,000 at Q1 close.",
+      "metric_type": "currency",
+      "unit": "£",
+      "start_value": 12000,
+      "target_value": 45000,
+      "current_value": 21500,
+      "weight": 1.2,
+      "owner_id": "user_commercial_head",
+      "rollup_mode": "metric",
+      "confidence": "at_risk"
+    }
+  ],
+
+  "goals": [
+    {
+      "id": "goal_mgmt",
+      "title": "Keep the company on track and well-coordinated",
+      "description": "Run weekly ops reviews, maintain this operations orchestration system, unblock departments.",
+      "department_id": "dept_mgmt",
+      "owner_id": "user_associate",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "goal_eng",
+      "title": "Ship a reliable, integration-rich platform",
+      "description": "Deliver 5 PMS integrations with <1% failure rate and <500ms average API latency.",
+      "department_id": "dept_eng",
+      "owner_id": "user_eng_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "goal_product",
+      "title": "Design and validate the tenant-issue resolution workflow",
+      "description": "Own the resolution-time KR; ship 3 major UX iterations based on pilot feedback.",
+      "department_id": "dept_product",
+      "owner_id": "user_product_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "goal_commercial",
+      "title": "Close 3 pilot landlords and grow MRR",
+      "description": "Full pipeline coverage — prospecting, demos, contracts, onboarding.",
+      "department_id": "dept_commercial",
+      "owner_id": "user_commercial_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "at_risk"
+    },
+    {
+      "id": "goal_ops",
+      "title": "Make the company operationally scale-ready",
+      "description": "Hiring, legal entity cleanup, finance automation, compliance for BTR contracts.",
+      "department_id": "dept_ops",
+      "owner_id": "user_ops_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-06-30",
+      "confidence": "on_track"
+    }
+  ],
+
+  "goal_key_results": [
+    { "goal_id": "goal_mgmt", "key_result_id": "kr_pilots", "weight": 0.25 },
+    { "goal_id": "goal_mgmt", "key_result_id": "kr_integrations", "weight": 0.25 },
+    { "goal_id": "goal_mgmt", "key_result_id": "kr_resolution_time", "weight": 0.25 },
+    { "goal_id": "goal_mgmt", "key_result_id": "kr_mrr", "weight": 0.25 },
+    { "goal_id": "goal_eng", "key_result_id": "kr_integrations", "weight": 1.0 },
+    { "goal_id": "goal_eng", "key_result_id": "kr_resolution_time", "weight": 0.3 },
+    { "goal_id": "goal_product", "key_result_id": "kr_resolution_time", "weight": 1.0 },
+    { "goal_id": "goal_product", "key_result_id": "kr_pilots", "weight": 0.25 },
+    { "goal_id": "goal_commercial", "key_result_id": "kr_pilots", "weight": 1.0 },
+    { "goal_id": "goal_commercial", "key_result_id": "kr_mrr", "weight": 1.0 },
+    { "goal_id": "goal_ops", "key_result_id": "kr_pilots", "weight": 0.2 }
+  ],
+
+  "projects": [
+    {
+      "id": "proj_yardi",
+      "goal_id": "goal_eng",
+      "title": "Yardi integration v1",
+      "description": "Two-way sync of units, leases, and tenants with Yardi Voyager.",
+      "owner_id": "user_eng_ic1",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_mri",
+      "goal_id": "goal_eng",
+      "title": "MRI Software integration",
+      "description": "Read-only data sync for first version.",
+      "owner_id": "user_eng_ic2",
+      "start_date": "2026-04-15",
+      "end_date": "2026-05-31",
+      "confidence": "at_risk"
+    },
+    {
+      "id": "proj_released",
+      "goal_id": "goal_eng",
+      "title": "Re-Leased integration",
+      "description": "Smallest-scope integration to get ship 3 of 5.",
+      "owner_id": "user_eng_ic1",
+      "start_date": "2026-05-01",
+      "end_date": "2026-06-15",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_arthur",
+      "goal_id": "goal_eng",
+      "title": "Arthur integration",
+      "description": "Integration with Arthur for small-landlord coverage.",
+      "owner_id": "user_eng_head",
+      "start_date": "2026-05-15",
+      "end_date": "2026-06-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_resolution_v1",
+      "goal_id": "goal_product",
+      "title": "Resolution workflow v1",
+      "description": "First version of the tenant-issue triage + routing flow.",
+      "owner_id": "user_product_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-20",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_resolution_v2",
+      "goal_id": "goal_product",
+      "title": "Resolution workflow v2 (AI triage)",
+      "description": "Add Claude-powered auto-categorisation of tenant messages.",
+      "owner_id": "user_product_ic1",
+      "start_date": "2026-04-21",
+      "end_date": "2026-05-25",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_pilot_greenfield",
+      "goal_id": "goal_commercial",
+      "title": "Close pilot with Greenfield Living",
+      "description": "400-unit BTR portfolio in Manchester. Already in verbal yes.",
+      "owner_id": "user_commercial_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-28",
+      "confidence": "at_risk"
+    },
+    {
+      "id": "proj_pilot_quayside",
+      "goal_id": "goal_commercial",
+      "title": "Close pilot with Quayside Residences",
+      "description": "350-unit Newcastle BTR. Second meeting complete.",
+      "owner_id": "user_commercial_ic1",
+      "start_date": "2026-04-10",
+      "end_date": "2026-05-31",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_pilot_3",
+      "goal_id": "goal_commercial",
+      "title": "Identify and close pilot #3",
+      "description": "Pipeline-building for a third pilot to close by end of quarter.",
+      "owner_id": "user_commercial_ic1",
+      "start_date": "2026-04-15",
+      "end_date": "2026-06-15",
+      "confidence": "at_risk"
+    },
+    {
+      "id": "proj_hiring_eng2",
+      "goal_id": "goal_ops",
+      "title": "Hire second backend engineer",
+      "description": "Sourcing, interviewing, offer for mid-level backend role.",
+      "owner_id": "user_ops_head",
+      "start_date": "2026-04-01",
+      "end_date": "2026-05-31",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_btr_contracts",
+      "goal_id": "goal_ops",
+      "title": "Standardise BTR pilot contract template",
+      "description": "Work with solicitor to produce a reusable landlord pilot agreement.",
+      "owner_id": "user_ops_head",
+      "start_date": "2026-04-05",
+      "end_date": "2026-04-30",
+      "confidence": "on_track"
+    },
+    {
+      "id": "proj_ops_review_system",
+      "goal_id": "goal_mgmt",
+      "title": "Launch this operations orchestration system",
+      "description": "The tool you're using right now — rolled out to all department heads.",
+      "owner_id": "user_associate",
+      "start_date": "2026-04-15",
+      "end_date": "2026-05-15",
+      "confidence": "on_track"
+    }
+  ],
+
+  "tasks": [
+    {
+      "id": "task_001",
+      "project_id": "proj_yardi",
+      "title": "Design Yardi OAuth flow",
+      "owner_id": "user_eng_ic1",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-05",
+      "completed_at": "2026-04-04T16:20:00Z"
+    },
+    {
+      "id": "task_002",
+      "project_id": "proj_yardi",
+      "title": "Implement Yardi units endpoint",
+      "owner_id": "user_eng_ic1",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-12",
+      "completed_at": "2026-04-11T11:00:00Z"
+    },
+    {
+      "id": "task_003",
+      "project_id": "proj_yardi",
+      "title": "Implement Yardi tenants endpoint",
+      "owner_id": "user_eng_ic1",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-19",
+      "completed_at": "2026-04-18T14:30:00Z"
+    },
+    {
+      "id": "task_004",
+      "project_id": "proj_yardi",
+      "title": "End-to-end Yardi integration test",
+      "owner_id": "user_eng_ic1",
+      "status": "in_progress",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-26"
+    },
+    {
+      "id": "task_005",
+      "project_id": "proj_yardi",
+      "title": "Ship Yardi to production",
+      "owner_id": "user_eng_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-30"
+    },
+    {
+      "id": "task_006",
+      "project_id": "proj_mri",
+      "title": "Obtain MRI API credentials",
+      "owner_id": "user_eng_ic2",
+      "status": "blocked",
+      "priority": "urgent",
+      "weight": 1,
+      "due_date": "2026-04-22",
+      "blocked_reason": "Waiting on MRI partner programme response — chased 2x"
+    },
+    {
+      "id": "task_007",
+      "project_id": "proj_mri",
+      "title": "Scope MRI read-only endpoints",
+      "owner_id": "user_eng_ic2",
+      "status": "in_progress",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-04-28"
+    },
+    {
+      "id": "task_008",
+      "project_id": "proj_mri",
+      "title": "Build MRI data normaliser",
+      "owner_id": "user_eng_ic2",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 2,
+      "due_date": "2026-05-15"
+    },
+    {
+      "id": "task_009",
+      "project_id": "proj_mri",
+      "title": "MRI integration QA",
+      "owner_id": "user_eng_head",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-05-28"
+    },
+    {
+      "id": "task_010",
+      "project_id": "proj_released",
+      "title": "Re-Leased API exploration",
+      "owner_id": "user_eng_ic1",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-05-08"
+    },
+    {
+      "id": "task_011",
+      "project_id": "proj_released",
+      "title": "Re-Leased data sync PoC",
+      "owner_id": "user_eng_ic1",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 2,
+      "due_date": "2026-05-25"
+    },
+    {
+      "id": "task_012",
+      "project_id": "proj_released",
+      "title": "Ship Re-Leased v1",
+      "owner_id": "user_eng_ic1",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-06-15"
+    },
+    {
+      "id": "task_013",
+      "project_id": "proj_arthur",
+      "title": "Arthur API docs review",
+      "owner_id": "user_eng_head",
+      "status": "todo",
+      "priority": "low",
+      "weight": 1,
+      "due_date": "2026-05-22"
+    },
+    {
+      "id": "task_014",
+      "project_id": "proj_arthur",
+      "title": "Arthur integration build",
+      "owner_id": "user_eng_head",
+      "status": "todo",
+      "priority": "low",
+      "weight": 3,
+      "due_date": "2026-06-20"
+    },
+    {
+      "id": "task_015",
+      "project_id": "proj_arthur",
+      "title": "Arthur smoke test",
+      "owner_id": "user_eng_head",
+      "status": "todo",
+      "priority": "low",
+      "weight": 1,
+      "due_date": "2026-06-28"
+    },
+    {
+      "id": "task_020",
+      "project_id": "proj_resolution_v1",
+      "title": "User interviews with pilot tenants",
+      "owner_id": "user_product_head",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-08",
+      "completed_at": "2026-04-07T09:00:00Z"
+    },
+    {
+      "id": "task_021",
+      "project_id": "proj_resolution_v1",
+      "title": "Workflow v1 designs",
+      "owner_id": "user_product_head",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-14",
+      "completed_at": "2026-04-13T17:00:00Z"
+    },
+    {
+      "id": "task_022",
+      "project_id": "proj_resolution_v1",
+      "title": "Ship v1 to pilot tenants",
+      "owner_id": "user_product_head",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-20",
+      "completed_at": "2026-04-19T12:00:00Z"
+    },
+    {
+      "id": "task_023",
+      "project_id": "proj_resolution_v2",
+      "title": "Claude triage prompt design",
+      "owner_id": "user_product_ic1",
+      "status": "in_progress",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-28"
+    },
+    {
+      "id": "task_024",
+      "project_id": "proj_resolution_v2",
+      "title": "Integrate Claude API into resolution flow",
+      "owner_id": "user_eng_ic2",
+      "status": "todo",
+      "priority": "high",
+      "weight": 2,
+      "due_date": "2026-05-10"
+    },
+    {
+      "id": "task_025",
+      "project_id": "proj_resolution_v2",
+      "title": "A/B test v2 vs v1 on resolution time",
+      "owner_id": "user_product_ic1",
+      "status": "todo",
+      "priority": "high",
+      "weight": 2,
+      "due_date": "2026-05-22"
+    },
+    {
+      "id": "task_026",
+      "project_id": "proj_resolution_v2",
+      "title": "Write up resolution-time impact report",
+      "owner_id": "user_product_head",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-05-25"
+    },
+    {
+      "id": "task_030",
+      "project_id": "proj_pilot_greenfield",
+      "title": "Greenfield demo",
+      "owner_id": "user_commercial_head",
+      "status": "done",
+      "priority": "urgent",
+      "weight": 1,
+      "due_date": "2026-04-08",
+      "completed_at": "2026-04-08T15:00:00Z"
+    },
+    {
+      "id": "task_031",
+      "project_id": "proj_pilot_greenfield",
+      "title": "Greenfield commercial proposal",
+      "owner_id": "user_commercial_head",
+      "status": "done",
+      "priority": "urgent",
+      "weight": 1,
+      "due_date": "2026-04-14",
+      "completed_at": "2026-04-14T18:00:00Z"
+    },
+    {
+      "id": "task_032",
+      "project_id": "proj_pilot_greenfield",
+      "title": "Legal contract sent to Greenfield",
+      "owner_id": "user_ops_head",
+      "status": "in_progress",
+      "priority": "urgent",
+      "weight": 1,
+      "due_date": "2026-04-21"
+    },
+    {
+      "id": "task_033",
+      "project_id": "proj_pilot_greenfield",
+      "title": "Countersigned contract received",
+      "owner_id": "user_commercial_head",
+      "status": "blocked",
+      "priority": "urgent",
+      "weight": 1,
+      "due_date": "2026-04-25",
+      "blocked_reason": "Greenfield legal team asking for data-processing amendment"
+    },
+    {
+      "id": "task_034",
+      "project_id": "proj_pilot_greenfield",
+      "title": "Kick-off call with Greenfield ops team",
+      "owner_id": "user_commercial_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-28"
+    },
+    {
+      "id": "task_040",
+      "project_id": "proj_pilot_quayside",
+      "title": "Quayside discovery call",
+      "owner_id": "user_commercial_ic1",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-12",
+      "completed_at": "2026-04-11T14:00:00Z"
+    },
+    {
+      "id": "task_041",
+      "project_id": "proj_pilot_quayside",
+      "title": "Quayside second meeting + pricing",
+      "owner_id": "user_commercial_ic1",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-18",
+      "completed_at": "2026-04-17T16:00:00Z"
+    },
+    {
+      "id": "task_042",
+      "project_id": "proj_pilot_quayside",
+      "title": "Quayside proposal sent",
+      "owner_id": "user_commercial_ic1",
+      "status": "in_progress",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-26"
+    },
+    {
+      "id": "task_043",
+      "project_id": "proj_pilot_quayside",
+      "title": "Quayside contract negotiation",
+      "owner_id": "user_commercial_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 2,
+      "due_date": "2026-05-15"
+    },
+    {
+      "id": "task_044",
+      "project_id": "proj_pilot_quayside",
+      "title": "Quayside pilot kickoff",
+      "owner_id": "user_commercial_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-05-28"
+    },
+    {
+      "id": "task_050",
+      "project_id": "proj_pilot_3",
+      "title": "Identify 10 target BTR landlords",
+      "owner_id": "user_commercial_ic1",
+      "status": "done",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-04-18",
+      "completed_at": "2026-04-17T10:00:00Z"
+    },
+    {
+      "id": "task_051",
+      "project_id": "proj_pilot_3",
+      "title": "Outbound campaign wave 1",
+      "owner_id": "user_commercial_ic1",
+      "status": "in_progress",
+      "priority": "medium",
+      "weight": 2,
+      "due_date": "2026-04-30"
+    },
+    {
+      "id": "task_052",
+      "project_id": "proj_pilot_3",
+      "title": "Book 5 discovery calls",
+      "owner_id": "user_commercial_ic1",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-05-15"
+    },
+    {
+      "id": "task_053",
+      "project_id": "proj_pilot_3",
+      "title": "Close pilot #3 contract",
+      "owner_id": "user_commercial_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 2,
+      "due_date": "2026-06-15"
+    },
+    {
+      "id": "task_060",
+      "project_id": "proj_hiring_eng2",
+      "title": "Post backend engineer JD",
+      "owner_id": "user_ops_head",
+      "status": "done",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-04-05",
+      "completed_at": "2026-04-05T10:00:00Z"
+    },
+    {
+      "id": "task_061",
+      "project_id": "proj_hiring_eng2",
+      "title": "First-round interviews (batch 1)",
+      "owner_id": "user_ops_head",
+      "status": "done",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-04-20",
+      "completed_at": "2026-04-19T17:00:00Z"
+    },
+    {
+      "id": "task_062",
+      "project_id": "proj_hiring_eng2",
+      "title": "Technical interviews with Ben",
+      "owner_id": "user_eng_head",
+      "status": "in_progress",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-04-30"
+    },
+    {
+      "id": "task_063",
+      "project_id": "proj_hiring_eng2",
+      "title": "Offer + close",
+      "owner_id": "user_ops_head",
+      "status": "todo",
+      "priority": "medium",
+      "weight": 1,
+      "due_date": "2026-05-20"
+    },
+    {
+      "id": "task_070",
+      "project_id": "proj_btr_contracts",
+      "title": "Brief solicitor on standard BTR pilot terms",
+      "owner_id": "user_ops_head",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-08",
+      "completed_at": "2026-04-08T14:00:00Z"
+    },
+    {
+      "id": "task_071",
+      "project_id": "proj_btr_contracts",
+      "title": "First draft review",
+      "owner_id": "user_ops_head",
+      "status": "in_progress",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-20"
+    },
+    {
+      "id": "task_072",
+      "project_id": "proj_btr_contracts",
+      "title": "Finalise template + circulate to commercial",
+      "owner_id": "user_ops_head",
+      "status": "todo",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-30"
+    },
+    {
+      "id": "task_080",
+      "project_id": "proj_ops_review_system",
+      "title": "Define OKR cascade for Q2",
+      "owner_id": "user_associate",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-18",
+      "completed_at": "2026-04-18T11:00:00Z"
+    },
+    {
+      "id": "task_081",
+      "project_id": "proj_ops_review_system",
+      "title": "Seed tool with project data from all depts",
+      "owner_id": "user_associate",
+      "status": "done",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-04-22",
+      "completed_at": "2026-04-22T16:00:00Z"
+    },
+    {
+      "id": "task_082",
+      "project_id": "proj_ops_review_system",
+      "title": "Rollout training for department heads",
+      "owner_id": "user_associate",
+      "status": "in_progress",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-05-02"
+    },
+    {
+      "id": "task_083",
+      "project_id": "proj_ops_review_system",
+      "title": "First weekly digest to co-founders",
+      "owner_id": "user_associate",
+      "status": "todo",
+      "priority": "high",
+      "weight": 1,
+      "due_date": "2026-05-06"
+    }
+  ],
+
+  "updates": [
+    {
+      "id": "upd_001",
+      "author_id": "user_commercial_head",
+      "goal_id": "goal_commercial",
+      "confidence": "at_risk",
+      "body": "Greenfield contract stuck with their legal team on data-processing amendment. Quayside on track. Pilot #3 pipeline building but nothing concrete yet.",
+      "created_at": "2026-04-22T09:00:00Z"
+    },
+    {
+      "id": "upd_002",
+      "author_id": "user_eng_head",
+      "goal_id": "goal_eng",
+      "confidence": "on_track",
+      "body": "Yardi shipping this week. MRI blocked on credentials — chasing hard. Re-Leased starts next week on schedule.",
+      "created_at": "2026-04-22T10:30:00Z"
+    },
+    {
+      "id": "upd_003",
+      "author_id": "user_product_head",
+      "goal_id": "goal_product",
+      "confidence": "on_track",
+      "body": "v1 shipped, already seeing ~18% reduction in resolution time. v2 with Claude triage on track for late May.",
+      "created_at": "2026-04-21T15:00:00Z"
+    },
+    {
+      "id": "upd_004",
+      "author_id": "user_ops_head",
+      "goal_id": "goal_ops",
+      "confidence": "on_track",
+      "body": "Hiring on track for offer by mid-May. BTR template first draft in review.",
+      "created_at": "2026-04-20T17:00:00Z"
+    }
+  ],
+
+  "risk_flags": [
+    {
+      "id": "risk_001",
+      "entity_type": "task",
+      "entity_id": "task_006",
+      "severity": "critical",
+      "status": "open",
+      "reason_code": "BLOCKED_TASK",
+      "reason_detail": "MRI credentials blocked for 4+ days, deadline today.",
+      "ai_recommendation": "Escalate to MRI partner contact directly; consider swapping priority with Arthur.",
+      "department_id": "dept_eng"
+    },
+    {
+      "id": "risk_002",
+      "entity_type": "task",
+      "entity_id": "task_033",
+      "severity": "critical",
+      "status": "open",
+      "reason_code": "BLOCKED_TASK",
+      "reason_detail": "Greenfield counter-signature blocked on DPA amendment. Kick-off at risk.",
+      "ai_recommendation": "Have Mira + Leo jump on a call with Greenfield legal this week.",
+      "department_id": "dept_commercial"
+    },
+    {
+      "id": "risk_003",
+      "entity_type": "key_result",
+      "entity_id": "kr_pilots",
+      "severity": "warning",
+      "status": "open",
+      "reason_code": "OWNER_CONFIDENCE_LOW",
+      "reason_detail": "Owner flagged at-risk: only 1 of 3 pilots closed, pipeline for #3 light.",
+      "ai_recommendation": "Prioritise pilot-#3 outbound this week; consider reducing target to 2 if no movement by week 8.",
+      "department_id": "dept_commercial"
+    },
+    {
+      "id": "risk_004",
+      "entity_type": "key_result",
+      "entity_id": "kr_mrr",
+      "severity": "warning",
+      "status": "open",
+      "reason_code": "PROGRESS_PACING_BEHIND",
+      "reason_detail": "MRR at £21.5k of £45k target, ~55% elapsed, progress ~29% — 20-point pacing gap.",
+      "ai_recommendation": "Confirm Greenfield contract adds £12k MRR to clear this flag.",
+      "department_id": "dept_commercial"
+    }
+  ]
+}
