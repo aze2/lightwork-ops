@@ -18,6 +18,7 @@ model User {
   email        String    @unique
   name         String
   role         String
+  passwordHash String?
   departmentId String?
   department   Department? @relation("DepartmentMembers", fields: [departmentId], references: [id])
   avatarUrl    String?

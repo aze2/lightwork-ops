@@ -1,8 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as crypto from 'crypto';
 
 const prisma = new PrismaClient();
+
+function hashPassword(password: string): string {
+  return crypto.createHash('sha256').update(password).digest('hex');
+}
 
 interface SeedData {
   departments: Array<{
@@ -100,6 +105,20 @@ async function main() {
     });
   }
   console.log(`  ✓ ${seed.users.length} users`);
+
+  // Create admin user
+  await prisma.user.upsert({
+    where: { email: 'admin@lightwork.co' },
+    update: { passwordHash: hashPassword('123456') },
+    create: {
+      email: 'admin@lightwork.co',
+      name: 'Admin',
+      role: 'admin',
+      passwordHash: hashPassword('123456'),
+      departmentId: seed.departments[0]?.id || null,
+    },
+  });
+  console.log('  ✓ admin user (admin@lightwork.co / 123456)');
 
   // Patch department heads
   for (const d of seed.departments) {
