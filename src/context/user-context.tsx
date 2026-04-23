@@ -51,11 +51,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         setCurrentUserState(null);
         setLoading(false);
-        if (pathname !== '/login') {
-          router.push('/login');
-        }
+        // Middleware handles redirect to /login on the server side
       });
-  }, [pathname, router]);
+  }, [pathname]);
 
   // Fetch all users for user list (only when logged in)
   useEffect(() => {
